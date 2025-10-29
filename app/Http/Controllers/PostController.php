@@ -12,60 +12,35 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::all();
-        return view('posts.index', compact('posts'));
+        return response()->json($posts,200);
     }
 
-   
-    public function create()
-    {
-        return view('posts.create');
-    }
-
-   
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'author' => 'required|string|max:255',
-            'content' => 'required|string',
-            'status' => 'nullable|string|in:draft,published',
+        $post = Post:: create([
+            'title' => $request ->title,
+            'author' => $request ->author,
+            'content' => $request ->content,
+            'status' => $request ->status,
+
         ]);
-
-        Post::create($validated);
-
-        // Redirige vers la liste avec un message
-        return redirect()->route('posts.index')->with('success', 'Post créé avec succès !');
+        return response()->json($post,201);
     }
-
-
+    
+    
     public function show($id)
     {
         $post = Post::findOrFail($id);
-        return view('posts.show', compact('post'));
+        return response()->json($post,200);
     }
-
-  
-    public function edit($id)
-    {
-        $post = Post::findOrFail($id);
-        return view('posts.edit', compact('post'));
-    }
-
+   
+ 
   
     public function update(Request $request, $id)
     {
         $post = Post::findOrFail($id);
-
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'author' => 'required|string|max:255',
-            'content' => 'required|string',
-            'status' => 'nullable|string|in:draft,published',
-        ]);
-
-        $post->update($validated);
-
-        return redirect()->route('posts.index')->with('success', 'Post mis à jour avec succès !');
+        $post ->update([$request->all()]);
+        return response()->json($post,200);
     }
 
 
@@ -74,6 +49,8 @@ class PostController extends Controller
         $post = Post::findOrFail($id);
         $post->delete();
 
-        return redirect()->route('posts.index')->with('success', 'Post supprimé avec succès !');
+        return response()-> json (null,204);
     }
+
+
 }

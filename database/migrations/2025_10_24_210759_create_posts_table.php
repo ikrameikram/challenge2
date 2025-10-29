@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('content');
             $table->string('status')->default('draft');
+            $table->string('author')->nullable(); // ajoute l'auteur
             $table->timestamps();
         });
     }
